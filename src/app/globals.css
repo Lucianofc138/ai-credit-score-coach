@@ -1,11 +1,5 @@
-html,
-body {
-  margin: 0;
-  font-family: Inter, Arial, sans-serif;
-  background: #ffffff;
-  color: #111111;
-}
+@import "tailwindcss";
 
-main {
-  padding: 2rem;
+@theme {
+  --font-sans: "Inter", Arial, sans-serif;
 }
