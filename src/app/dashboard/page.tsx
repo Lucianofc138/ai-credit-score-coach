@@ -8,6 +8,7 @@ import type { FullAnalysis } from "@/lib/schemas/analysis";
 import { ScoreDiagnosis } from "@/components/results/ScoreDiagnosis";
 import { ActionPlan } from "@/components/results/ActionPlan";
 import { ScoreProjectionChart } from "@/components/results/ScoreProjectionChart";
+import { ChatPanel } from "@/components/chat/ChatPanel";
 
 type Tab = "diagnosis" | "plan" | "projections";
 
@@ -192,19 +193,11 @@ export default function DashboardPage() {
           )}
         </div>
 
-        {/* Chat panel placeholder — Phase 5 */}
+        {/* Chat panel */}
         {analysis && !loading && (
           <div className="hidden lg:block w-80 shrink-0">
             <div className="sticky top-6 rounded-xl border border-surface-border bg-surface-raised p-4 h-[calc(100vh-8rem)]">
-              <div className="flex items-center gap-2 mb-3">
-                <div className="w-2 h-2 rounded-full bg-emerald-400" />
-                <h3 className="text-sm font-semibold text-text-primary">
-                  AI Coach
-                </h3>
-              </div>
-              <p className="text-xs text-text-muted">
-                Chat coming in next phase — ask follow-up questions about your plan.
-              </p>
+              <ChatPanel snapshot={snapshot} analysis={analysis} />
             </div>
           </div>
         )}
