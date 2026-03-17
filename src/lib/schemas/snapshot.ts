@@ -74,7 +74,7 @@ export const financialSnapshotSchema = z.object({
     .min(1, "At least one credit card is required")
     .max(5, "Maximum 5 credit cards"),
   loans: z.array(loanSchema).max(3, "Maximum 3 loans"),
-  negativeMarks: z.array(negativeMarkSchema).max(3, "Maximum 3 negative marks"),
+  negativeMarks: z.array(negativeMarkSchema).max(5, "Maximum 5 negative marks"),
   monthlyNetIncome: z
     .number()
     .min(0, "Monthly income cannot be negative"),
