@@ -9,8 +9,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Next.js App",
-  description: "A minimal Next.js App Router + TypeScript starter.",
+  title: "AI Credit Score Coach",
+  description:
+    "Get a personalized, AI-powered action plan to improve your credit score.",
 };
 
 export default function RootLayout({
@@ -19,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         <Providers>{children}</Providers>
       </body>
