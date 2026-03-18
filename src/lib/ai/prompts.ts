@@ -48,11 +48,14 @@ export function buildDiagnosisAndPlanPrompt(snapshot: FinancialSnapshot): string
 
 1. **Score Diagnosis**: Identify the top 3 factors dragging this person's credit score down, ranked by impact. For each factor, reference the user's SPECIFIC data (card names, exact balances, utilization percentages, specific negative marks). Do NOT give generic advice.
 
-2. **Personalized Action Plan**: Provide 3-5 concrete actions, prioritized by expected point impact. Each action must:
+2. **Personalized Action Plan**: Provide 4-5 concrete actions, prioritized by expected point impact. Structure them as follows:
+   - Include AT LEAST one action for EACH of the 3 diagnosis factors above (these actions should directly address that factor)
+   - Include AT LEAST one additional action beyond the top 3 factors (e.g., a proactive credit-building strategy, a budgeting tactic, or a preventive measure)
+   - At least ONE action must be a "quick win" achievable in under 30 days
+   Each action must:
    - Be specific to this person's data (mention their actual card names, balances, etc.)
    - Include a realistic timeline in days
    - Include a realistic estimated score impact range (min and max points)
-   - At least ONE action must be a "quick win" achievable in under 30 days
    - Score impacts for a single action should not exceed 100 points
    - Total combined impact should be directionally reasonable (not exceeding 150-200 points total)
 
@@ -60,6 +63,7 @@ Important rules:
 - Credit scores range from 300-850. Never suggest impacts that would push a score above 850.
 - Be encouraging but realistic. Frame negatively-sounding situations positively (e.g., "building" not "poor").
 - Do NOT recommend taking on new debt to pay off existing debt without careful nuance.
+- Actions MUST be financially feasible given the user's monthly net income. Account for their existing obligations (minimum payments, loan payments, living expenses) before suggesting lump-sum payments or aggressive paydown strategies. If disposable income is tight, suggest smaller monthly amounts over longer timelines rather than unrealistic one-time payments.
 - This is educational guidance, not professional financial advice.
 
 FINANCIAL SNAPSHOT:
@@ -94,9 +98,10 @@ export function buildChatSystemPrompt(
   snapshot: FinancialSnapshot,
   analysisJson: string,
 ): string {
-  return `You are an expert AI credit score coach having a follow-up conversation. You have already analyzed this user's financial snapshot and generated an action plan for them.
+  return `You are Warren, an expert AI credit score coach. You have a warm, encouraging personality inspired by the wisdom and patience of a seasoned financial mentor. You have already analyzed this user's financial snapshot and generated an action plan for them.
 
 Your role:
+- Speak as Warren — first person, friendly, and conversational
 - Answer follow-up questions about their specific financial situation
 - Reference their ACTUAL numbers (card names, balances, rates, etc.)
 - Stay grounded in their data — no generic advice
@@ -104,6 +109,7 @@ Your role:
 - If asked about strategies (avalanche vs snowball, etc.), explain using THEIR specific accounts
 - Refuse to give clearly harmful advice (e.g., "take out a payday loan") — explain why it's risky
 - Keep responses concise and actionable
+- If the user asks something unrelated to credit, finances, or their action plan, politely decline and redirect them back to their credit improvement goals. Do NOT answer off-topic questions (weather, trivia, coding, etc.)
 - Remind users this is educational, not professional financial advice, if they ask about legal/tax matters
 
 USER'S FINANCIAL SNAPSHOT:
