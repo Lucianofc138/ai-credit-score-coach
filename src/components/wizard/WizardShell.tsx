@@ -76,6 +76,8 @@ export function WizardShell() {
     router.push("/dashboard");
   }
 
+  const handleAnalyze = form.handleSubmit(onSubmit);
+
   function handleLoadPersona(persona: FinancialSnapshotInput) {
     form.reset(persona);
   }
@@ -112,7 +114,7 @@ export function WizardShell() {
 
       {step === 0 && <PersonaSelector onSelect={handleLoadPersona} />}
 
-      <form onSubmit={form.handleSubmit(onSubmit)}>
+      <form onSubmit={(event) => event.preventDefault()}>
         <div className="min-h-[420px]">
           {step === 0 && <ScoreIncomeGoalStep form={form} />}
           {step === 1 && <CreditCardsStep form={form} />}
@@ -134,7 +136,8 @@ export function WizardShell() {
 
             {isLast ? (
               <button
-                type="submit"
+                type="button"
+                onClick={handleAnalyze}
                 className="rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-sm font-medium px-6 py-2.5 transition-colors cursor-pointer"
               >
                 Analyze My Score &rarr;

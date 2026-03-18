@@ -40,11 +40,11 @@ const TAB_ICONS: Record<Tab, React.ReactNode> = {
   ),
 };
 
-const TABS: { key: Tab; label: string; mobileOnly?: boolean }[] = [
+const TABS: { key: Tab; label: string; shortLabel?: string; mobileOnly?: boolean }[] = [
   { key: "diagnosis", label: "Diagnosis" },
-  { key: "plan", label: "Action Plan" },
+  { key: "plan", label: "Action Plan", shortLabel: "Plan" },
   { key: "projections", label: "Projections" },
-  { key: "chat", label: "AI Coach", mobileOnly: true },
+  { key: "chat", label: "AI Coach", shortLabel: "AI", mobileOnly: true },
 ];
 
 function LoadingSkeleton() {
@@ -218,7 +218,8 @@ export default function DashboardPage() {
                   >
                     <span className="inline-flex items-center gap-1.5">
                       {TAB_ICONS[tab.key]}
-                      {tab.label}
+                      <span className="sm:hidden">{tab.shortLabel ?? tab.label}</span>
+                      <span className="hidden sm:inline">{tab.label}</span>
                     </span>
                     {activeTab === tab.key && (
                       <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-500 rounded-full" />
