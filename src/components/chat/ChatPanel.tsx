@@ -3,12 +3,15 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { useRef, useEffect, useState, useMemo } from "react";
+import Markdown from "react-markdown";
 import type { FinancialSnapshot } from "@/types/financialSnapshot";
 import type { FullAnalysis } from "@/lib/schemas/analysis";
 
 type Props = {
   snapshot: FinancialSnapshot;
   analysis: FullAnalysis;
+  pendingQuestion?: string | null;
+  onQuestionSent?: () => void;
 };
 
 function getTextContent(parts: Array<{ type: string; text?: string }>): string {
@@ -24,7 +27,7 @@ const SUGGESTED_QUESTIONS = [
   "What's the fastest way to improve my score?",
 ];
 
-export function ChatPanel({ snapshot, analysis }: Props) {
+export function ChatPanel({ snapshot, analysis, pendingQuestion, onQuestionSent }: Props) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [inputValue, setInputValue] = useState("");
 
@@ -47,6 +50,13 @@ export function ChatPanel({ snapshot, analysis }: Props) {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
+  useEffect(() => {
+    if (pendingQuestion && !isLoading) {
+      sendMessage({ text: pendingQuestion });
+      onQuestionSent?.();
+    }
+  }, [pendingQuestion, isLoading, sendMessage, onQuestionSent]);
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const text = inputValue.trim();
@@ -65,9 +75,9 @@ export function ChatPanel({ snapshot, analysis }: Props) {
       {/* Header */}
       <div className="flex items-center gap-2 pb-3 border-b border-surface-border mb-3">
         <div className="w-2 h-2 rounded-full bg-emerald-400" />
-        <h3 className="text-sm font-semibold text-text-primary">AI Coach</h3>
+        <h3 className="text-sm font-semibold text-text-primary">Warren</h3>
         <span className="text-xs text-text-muted ml-auto">
-          Has your full profile
+          Your AI Credit Coach
         </span>
       </div>
 
@@ -75,8 +85,17 @@ export function ChatPanel({ snapshot, analysis }: Props) {
       <div className="flex-1 overflow-y-auto space-y-3 min-h-0">
         {messages.length === 0 && (
           <div className="space-y-3 py-4">
-            <p className="text-xs text-text-muted">
-              Ask follow-up questions about your analysis:
+            <span className="text-xs font-medium text-brand-400 block mb-1">
+              Warren
+            </span>
+            <p className="text-sm text-text-secondary leading-relaxed">
+              Hey {snapshot.name.split(" ")[0]}! I&apos;m <span className="font-semibold text-text-primary">Warren</span>, your AI credit coach. I&apos;ve reviewed your full profile and put together a plan to help you <span className="italic">{snapshot.goal.toLowerCase()}</span>.
+            </p>
+            <p className="text-sm text-text-secondary leading-relaxed">
+              Feel free to ask me anything — whether it&apos;s about a specific action, a strategy you&apos;re curious about, or just where to start.
+            </p>
+            <p className="text-xs text-text-muted mt-1">
+              Here are some ideas:
             </p>
             <div className="space-y-2">
               {SUGGESTED_QUESTIONS.map((q) => (
@@ -108,10 +127,16 @@ export function ChatPanel({ snapshot, analysis }: Props) {
             >
               {msg.role === "assistant" && (
                 <span className="text-xs font-medium text-brand-400 block mb-1">
-                  Coach
+                  Warren
                 </span>
               )}
-              <div className="whitespace-pre-wrap">{text}</div>
+              {msg.role === "assistant" ? (
+                <div className="prose prose-invert prose-xs max-w-none [&_ol]:list-decimal [&_ul]:list-disc [&_ol]:pl-4 [&_ul]:pl-4 [&_li]:my-0.5 [&_p]:my-1 [&_strong]:text-text-primary">
+                  <Markdown>{text}</Markdown>
+                </div>
+              ) : (
+                <div className="whitespace-pre-wrap">{text}</div>
+              )}
             </div>
           );
         })}
@@ -122,7 +147,7 @@ export function ChatPanel({ snapshot, analysis }: Props) {
         })()) && (
           <div className="text-sm text-text-muted">
             <span className="text-xs font-medium text-brand-400 block mb-1">
-              Coach
+              Warren
             </span>
             <span className="inline-flex gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-text-muted animate-bounce" style={{ animationDelay: "0ms" }} />

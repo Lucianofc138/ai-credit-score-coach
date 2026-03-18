@@ -2,9 +2,12 @@
 
 import type { Diagnosis } from "@/lib/schemas/analysis";
 
-type Props = { diagnosis: Diagnosis };
+type Props = {
+  diagnosis: Diagnosis;
+  onAskAI?: (question: string) => void;
+};
 
-export function ScoreDiagnosis({ diagnosis }: Props) {
+export function ScoreDiagnosis({ diagnosis, onAskAI }: Props) {
   return (
     <div className="space-y-4">
       <h2 className="text-lg font-semibold text-text-primary">
@@ -36,6 +39,15 @@ export function ScoreDiagnosis({ diagnosis }: Props) {
             <p className="text-sm text-text-secondary leading-relaxed ml-8">
               {factor.explanation}
             </p>
+            {onAskAI && (
+              <button
+                type="button"
+                onClick={() => onAskAI(`Explain more about factor #${i + 1}: "${factor.factor}". Why does this affect my score and what can I do about it?`)}
+                className="ml-8 mt-2 text-xs text-brand-400 hover:underline transition-colors cursor-pointer"
+              >
+                Explain with AI &rarr;
+              </button>
+            )}
           </div>
         ))}
       </div>
