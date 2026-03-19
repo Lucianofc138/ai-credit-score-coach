@@ -25,10 +25,15 @@ export function SnapshotProvider({ children }: { children: ReactNode }) {
   const [snapshot, setSnapshot] = useState<FinancialSnapshot | null>(null);
   const [analysis, setAnalysis] = useState<FullAnalysis | null>(null);
 
+  const handleSetSnapshot = (newSnapshot: FinancialSnapshot) => {
+    setSnapshot(newSnapshot);
+    setAnalysis(null);
+  };
+
   const value = useMemo(
     () => ({
       snapshot,
-      setSnapshot,
+      setSnapshot: handleSetSnapshot,
       analysis,
       setAnalysis,
       reset: () => {
@@ -36,6 +41,7 @@ export function SnapshotProvider({ children }: { children: ReactNode }) {
         setAnalysis(null);
       },
     }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [snapshot, analysis],
   );
 
